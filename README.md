@@ -34,6 +34,25 @@ source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+## LangSmith Tracing (optional)
+
+[LangSmith](https://smith.langchain.com) provides tracing and observability for every chain run.
+
+1. Copy the example env file and fill in your API key:
+   ```bash
+   cp .env.example .env
+   ```
+2. Edit `.env`:
+   ```
+    LANGSMITH_TRACING=true
+    LANGSMITH_ENDPOINT=langsmith_endpoint
+    LANGSMITH_API_KEY=langsmith_api_key
+    LANGSMITH_PROJECT=langsmith_project
+   ```
+3. Get your API key from [smith.langchain.com](https://smith.langchain.com) → Settings → API Keys.
+
+When tracing is enabled, each question/answer run will appear in your LangSmith project dashboard. To disable, set `LANGCHAIN_TRACING_V2=false` or remove the `.env` file.
+
 ## Usage
 
 ```bash
@@ -57,6 +76,7 @@ though a few found the sauce too sweet for their taste.
 ├── vector.py                # Embeds the CSV and sets up the ChromaDB retriever
 ├── restaurant_reviews.csv   # Source data (122 reviews)
 ├── restaurant_reviews_db/   # Persisted ChromaDB vector store (auto-created on first run)
+├── .env.example             # LangSmith env var template
 └── requirements.txt
 ```
 
